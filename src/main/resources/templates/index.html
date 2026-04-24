@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{fragments/navigation :: publicNav}"></div>
+
+<section class="hero-section">
+    <div class="container hero-content hero-content-single">
+        <div class="hero-copy">
+            <p class="eyebrow">Event operations made simple</p>
+            <h1>Plan, approve, and book memorable events.</h1>
+            <p>A focused event workspace for admins, organizers, and attendees with clean approvals, bookings, banners, and role-based dashboards.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary" th:href="@{/register}">Get Started</a>
+                <a class="btn btn-light" th:href="@{/login}">Login</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Workflows</p>
+            <h2>Everything has a place</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <div class="card-body text-center">
+                        <span class="feature-icon">01</span>
+                        <h3>Attendees</h3>
+                        <p>Browse polished event listings, book seats, and track reservations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <div class="card-body text-center">
+                        <span class="feature-icon">02</span>
+                        <h3>Organizers</h3>
+                        <p>Create events with banners and manage booking demand in one dashboard.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <div class="card-body text-center">
+                        <span class="feature-icon">03</span>
+                        <h3>Admin</h3>
+                        <p>Approve organizers, review events, and keep the platform controlled.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="publicNav" class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Eventora</a>
+        <div class="nav-actions">
+            <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Login</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/register}">Register</a>
+        </div>
+    </div>
+</nav>
+
+<nav th:fragment="adminNav" class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/admin/dashboard}">Eventora Admin</a>
+        <div class="app-nav-links">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <a th:href="@{/admin/approvals}">Approvals</a>
+            <a th:href="@{/admin/bookings}">Bookings</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<nav th:fragment="userNav" class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/user/dashboard}">Eventora</a>
+        <div class="app-nav-links">
+            <a th:href="@{/user/dashboard}">Dashboard</a>
+            <a th:href="@{/user/events}">Events</a>
+            <a th:href="@{/user/bookings}">Bookings</a>
+            <a th:href="@{/user/profile}">Profile</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<nav th:fragment="organizerNav" class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/organizer/dashboard}">Eventora Studio</a>
+        <div class="app-nav-links">
+            <a th:href="@{/organizer/dashboard}">Dashboard</a>
+            <a th:href="@{/organizer/events}">Events</a>
+            <a th:href="@{/organizer/events/new}">Create</a>
+            <a th:href="@{/organizer/bookings}">Bookings</a>
+            <a th:href="@{/organizer/profile}">Profile</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

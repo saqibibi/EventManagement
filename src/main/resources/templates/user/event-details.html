@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/navigation :: userNav}"></div>
+<main class="container py-4">
+    <article class="event-detail">
+        <img class="event-detail-image"
+             th:src="${event.bannerImagePath != null ? event.bannerImagePath : 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80'}"
+             alt="">
+        <div class="event-detail-body">
+            <p class="eyebrow" th:text="${event.location}">Location</p>
+            <h1 th:text="${event.title}">Event</h1>
+            <p th:text="${event.description}"></p>
+            <div class="detail-grid">
+                <div><span>Date</span><strong th:text="${event.eventDate}"></strong></div>
+                <div><span>Time</span><strong th:text="${event.eventTime}"></strong></div>
+                <div><span>Price</span><strong th:text="${event.price}"></strong></div>
+                <div><span>Seats</span><strong th:text="${event.availableSeats}"></strong></div>
+            </div>
+            <div th:if="${error}" class="alert alert-danger mt-3" th:text="${error}"></div>
+            <form th:action="@{/user/events/{id}/book(id=${event.id})}" th:object="${bookingRequest}" method="post" class="booking-form mt-4">
+                <label class="form-label" for="seats">Seats</label>
+                <input class="form-control" id="seats" type="number" min="1" th:field="*{seats}" required>
+                <button class="btn btn-primary mt-3" type="submit">Book Event</button>
+                <a class="btn btn-outline-secondary mt-3" th:href="@{/user/events}">Back</a>
+            </form>
+        </div>
+    </article>
+</main>
+</body>
+</html>

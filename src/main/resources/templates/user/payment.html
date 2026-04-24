@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/navigation :: userNav}"></div>
+<main class="container py-4">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Secure checkout</p>
+            <h1>Complete Payment</h1>
+        </div>
+    </div>
+
+    <section class="checkout-layout">
+        <article class="payment-summary">
+            <img th:src="${event.bannerImagePath != null ? event.bannerImagePath : 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80'}" alt="">
+            <div>
+                <p class="eyebrow" th:text="${event.location}">Location</p>
+                <h2 th:text="${event.title}">Event</h2>
+                <div class="detail-grid payment-grid">
+                    <div><span>Seats</span><strong th:text="${seats}">1</strong></div>
+                    <div><span>Total</span><strong th:text="${amount}">0</strong></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="form-panel payment-panel">
+            <h2>Card Details</h2>
+            <p class="helper-text">This is a demo payment. Use any valid-looking test card number.</p>
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+            <form th:action="@{/user/events/{id}/pay(id=${event.id})}" method="post">
+                <input type="hidden" name="seats" th:value="${seats}">
+                <div class="mb-3">
+                    <label class="form-label" for="cardholderName">Cardholder name</label>
+                    <input class="form-control" id="cardholderName" name="cardholderName" placeholder="Test User" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="cardNumber">Card number</label>
+                    <input class="form-control" id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="expiry">Expiry</label>
+                        <input class="form-control" id="expiry" name="expiry" placeholder="12/30" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="cvv">CVV</label>
+                        <input class="form-control" id="cvv" name="cvv" inputmode="numeric" placeholder="123" required>
+                    </div>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Pay & Confirm Booking</button>
+                <a class="btn btn-outline-secondary w-100 mt-2" th:href="@{/user/events/{id}(id=${event.id})}">Cancel</a>
+            </form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

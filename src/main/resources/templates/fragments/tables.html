@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="usersTable(users)" class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th></tr></thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.phone}"></td>
+            <td><span class="status-pill" th:text="${user.status}"></span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(users)}"><td colspan="4">No records found.</td></tr>
+        </tbody>
+    </table>
+</div>
+<div th:fragment="bookingsTable(bookings)" class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Event</th><th>User</th><th>Seats</th><th>Amount</th><th>Status</th><th>Refund</th><th>Date</th></tr></thead>
+        <tbody>
+        <tr th:each="booking : ${bookings}">
+            <td>
+                <div class="table-event">
+                    <img th:src="${booking.event.bannerImagePath != null ? booking.event.bannerImagePath : 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=200&q=80'}" alt="">
+                    <span th:text="${booking.event.title}"></span>
+                </div>
+            </td>
+            <td th:text="${booking.user.name}"></td>
+            <td th:text="${booking.seats}"></td>
+            <td th:text="${booking.amount}"></td>
+            <td><span class="status-pill" th:text="${booking.status}"></span></td>
+            <td>
+                <div class="refund-stack">
+                    <span class="status-pill refund-pill" th:text="${booking.refundStatus != null ? booking.refundStatus : 'NOT_REQUIRED'}"></span>
+                    <small th:if="${booking.refundAmount != null}" th:text="${booking.refundAmount}"></small>
+                    <small th:if="${booking.cancelledBy != null}" th:text="${booking.cancelledBy}"></small>
+                </div>
+            </td>
+            <td th:text="${#temporals.format(booking.bookingDate, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(bookings)}"><td colspan="7">No bookings found.</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
